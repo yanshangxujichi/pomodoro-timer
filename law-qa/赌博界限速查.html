@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1480">
+<title>赌博行为行政/刑事处罚界限速查</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #2a2a2a;
+    display: flex;
+    justify-content: center;
+    padding: 36px;
+    font-family: 'Noto Sans SC', 'Microsoft YaHei', -apple-system, sans-serif;
+  }
+
+  .poster {
+    width: 1400px;
+    background: linear-gradient(180deg, #F5F3EE 0%, #FFFFFF 12%, #EEF3F6 60%, #E7ECF1 100%);
+    position: relative;
+    overflow: hidden;
+    padding: 52px 64px 44px;
+  }
+
+  /* thin double-rule frame */
+  .poster::before {
+    content: '';
+    position: absolute;
+    inset: 16px;
+    border: 1px solid #C43D2E55;
+    pointer-events: none;
+  }
+  .poster::after {
+    content: '';
+    position: absolute;
+    inset: 21px;
+    border: 1px solid #1B3A5233;
+    pointer-events: none;
+  }
+
+  /* ============ Header ============ */
+  .header { text-align: center; position: relative; z-index: 1; }
+  .tag {
+    font-family: 'IBM Plex Mono', Consolas, monospace;
+    font-size: 13px;
+    color: #8A6D3B;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .header h1 {
+    font-size: 64px;
+    font-weight: 900;
+    color: #1B3A52;
+    letter-spacing: 14px;
+  }
+  .header .unit {
+    font-size: 22px;
+    font-weight: 700;
+    color: #C43D2E;
+    letter-spacing: 10px;
+    margin: 2px 0 6px;
+  }
+  .header .sub {
+    font-size: 15px;
+    color: #5A6B72;
+    letter-spacing: 3px;
+  }
+  .header .lawline {
+    font-family: 'IBM Plex Mono', Consolas, monospace;
+    font-size: 12px;
+    color: #6A7A82;
+    letter-spacing: 1px;
+    margin-top: 10px;
+  }
+  .header .divider {
+    width: 560px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #C43D2E66, #1B3A5255, #C43D2E66, transparent);
+    margin: 18px auto 0;
+    position: relative;
+  }
+  .header .divider::after {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: 50%;
+    transform: translateX(-50%) rotate(45deg);
+    width: 9px;
+    height: 9px;
+    background: #C43D2E99;
+  }
+
+  /* ============ Section ============ */
+  section { position: relative; z-index: 1; margin-top: 30px; }
+  .sec-title {
+    font-size: 26px;
+    font-weight: 900;
+    color: #1B3A52;
+    letter-spacing: 4px;
+    padding-left: 14px;
+    border-left: 6px solid #C43D2E;
+    line-height: 1.3;
+  }
+  .sec-title small {
+    font-size: 13px;
+    font-weight: 400;
+    color: #7A8790;
+    letter-spacing: 1px;
+    margin-left: 10px;
+  }
+
+  /* ============ 4-tier table ============ */
+  .tiers { display: flex; gap: 12px; margin-top: 14px; }
+  .tier {
+    flex: 1;
+    background: #fff;
+    border: 1px solid #D6DFE4;
+    border-top: 5px solid #1B3A52;
+    border-radius: 8px;
+    padding: 14px 14px 12px;
+    min-height: 168px;
+  }
+  .tier.warn  { border-top-color: #C43D2E; }
+  .tier.crim  { border-top-color: #1B3A52; }
+  .tier.heavy { border-top-color: #0F2B40; background: #F4F0E8; }
+  .tier .who {
+    font-size: 17px;
+    font-weight: 800;
+    color: #1B3A52;
+    margin-bottom: 6px;
+    line-height: 1.4;
+  }
+  .tier.warn .who, .tier.heavy .who { color: #C43D2E; }
+  .tier .do {
+    font-size: 14px;
+    color: #33424A;
+    line-height: 1.55;
+    margin-bottom: 6px;
+  }
+  .tier .law {
+    font-family: 'IBM Plex Mono', Consolas, monospace;
+    font-size: 11px;
+    color: #8A6D3B;
+  }
+  .tier.zero { border-top-color: #4C8A5C; }
+  .tier.zero .who { color: #3A7A48; }
+
+  /* ============ Steps ============ */
+  .steps { display: flex; gap: 12px; margin-top: 14px; }
+  .step {
+    flex: 1;
+    background: #1B3A52;
+    color: #fff;
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+  .step .n {
+    font-family: 'IBM Plex Mono', Consolas, monospace;
+    font-size: 12px;
+    color: #E8C98A;
+    letter-spacing: 2px;
+  }
+  .step .q { font-size: 19px; font-weight: 800; margin: 4px 0 6px; }
+  .step .a { font-size: 13px; color: #D6E3EA; line-height: 1.6; }
+  .step .a b { color: #E8C98A; }
+
+  /* ============ Criminal hard line ============ */
+  .crimbox {
+    margin-top: 14px;
+    background: linear-gradient(90deg, #0F2B40, #1B3A52);
+    border-radius: 8px;
+    padding: 18px 22px;
+    color: #fff;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+  .crim-item { text-align: center; }
+  .crim-item .big {
+    font-family: 'IBM Plex Mono', Consolas, monospace;
+    font-size: 34px;
+    font-weight: 800;
+    color: #E8C98A;
+    line-height: 1.1;
+  }
+  .crim-item .lbl { font-size: 13px; color: #D6E3EA; margin-top: 4px; line-height: 1.4; }
+  .crimbox .prefix { color: #9FB4BF; font-size: 13px; }
+
+  /* ============ Hunan ============ */
+  .hunan { margin-top: 14px; }
+  .hrow {
+    display: flex;
+    align-items: center;
+    background: #fff;
+    border: 1px solid #D6DFE4;
+    border-left: 5px solid #C43D2E;
+    border-radius: 6px;
+    padding: 10px 16px;
+    margin-bottom: 8px;
+    gap: 16px;
+  }
+  .hrow .lvl {
+    flex: 0 0 172px;
+    font-size: 15px;
+    font-weight: 800;
+    color: #C43D2E;
+  }
+  .hrow .std { flex: 1; font-size: 14px; color: #33424A; line-height: 1.5; }
+  .hrow .pen { flex: 0 0 300px; font-size: 13px; color: #6A3D2E; text-align: right; }
+
+  /* ============ VS ============ */
+  .vs { margin-top: 14px; display: flex; gap: 12px; }
+  .vsbox { flex: 1; background: #fff; border: 1px solid #D6DFE4; border-radius: 8px; padding: 12px 16px; }
+  .vsbox h3 { font-size: 17px; font-weight: 800; margin-bottom: 6px; }
+  .vsbox.c1 h3 { color: #C43D2E; }
+  .vsbox.c2 h3 { color: #0F2B40; }
+  .vsbox li { font-size: 13.5px; color: #33424A; line-height: 1.6; margin-left: 18px; }
+
+  /* ============ Aggravating ============ */
+  .agg {
+    margin-top: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .chip {
+    background: #F4F0E8;
+    border: 1px solid #C43D2E55;
+    color: #8A3B2E;
+    border-radius: 20px;
+    padding: 7px 18px;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  /* ============ Footer ============ */
+  footer {
+    margin-top: 30px;
+    border-top: 1px solid #1B3A5233;
+    padding-top: 14px;
+    position: relative;
+    z-index: 1;
+  }
+  footer .tips { font-size: 12.5px; color: #6A7A82; line-height: 1.7; }
+  footer .tips b { color: #C43D2E; }
+  footer .meta {
+    margin-top: 8px;
+    display: flex;
+    justify-content: space-between;
+    font-family: 'IBM Plex Mono', Consolas, monospace;
+    font-size: 11px;
+    color: #8A6D3B;
+    letter-spacing: 1px;
+  }
+</style>
+</head>
+<body>
+<div class="poster">
+
+  <div class="header">
+    <div class="tag">Police · Legal Reference</div>
+    <h1>赌博行为</h1>
+    <div class="unit">行政 / 刑事处罚界限速查</div>
+    <div class="sub">公安民警办案参考 · 判断口诀:先看营利 再辨角色 后对数额</div>
+    <div class="lawline">《治安管理处罚法》第82条 · 《刑法》第303条 · 法释〔2005〕3号 · 湘公发〔2022〕6号</div>
+    <div class="divider"></div>
+  </div>
+
+  <!-- 四档定性 -->
+  <section>
+    <div class="sec-title">一、四档定性 <small>行为 → 处理 → 依据</small></div>
+    <div class="tiers">
+      <div class="tier zero">
+        <div class="who">娱乐不处罚</div>
+        <div class="do">不以营利为目的,亲属间、或他人间<b>少量</b>财物输赢的娱乐;棋牌室只收正常场所/服务费。</div>
+        <div class="law">治安处罚法 + 法释〔2005〕3号 §9</div>
+      </div>
+      <div class="tier warn">
+        <div class="who">治安处罚(行政)</div>
+        <div class="do">参与赌博<b>赌资较大</b>,或<b>为赌博提供条件</b>(营利为目的)。</div>
+        <div class="law">治安处罚法 §82 · 湘裁量基准</div>
+      </div>
+      <div class="tier crim">
+        <div class="who">赌博罪(刑事)</div>
+        <div class="do">以营利为目的,<b>聚众赌博</b>或<b>以赌博为业</b>。</div>
+        <div class="law">刑法 §303 ① · 法释〔2005〕3号 §1</div>
+      </div>
+      <div class="tier heavy">
+        <div class="who">开设赌场罪(刑事)</div>
+        <div class="do"><b>开设赌场</b>:固定场所、网络建站/代理、赌博机,持续公开吸引不特定人。</div>
+        <div class="law">刑法 §303 ② · 法释〔2005〕3号 §2</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 判断三步 -->
+  <section>
+    <div class="sec-title">二、判断三步 <small>讯问/询问按此顺序固定事实</small></div>
+    <div class="steps">
+      <div class="step">
+        <div class="n">STEP 1</div>
+        <div class="q">是否营利为目的?</div>
+        <div class="a">亲友娱乐、正常场所费 → <b>不处罚</b>;图财抽水 → 进入下一步。</div>
+      </div>
+      <div class="step">
+        <div class="n">STEP 2</div>
+        <div class="q">什么角色?</div>
+        <div class="a">散客参赌 → <b>行政线</b>;组织/坐庄/抽水 → <b>刑事线</b>;固定场+雇人+招客 → <b>开设赌场</b>。</div>
+      </div>
+      <div class="step">
+        <div class="n">STEP 3</div>
+        <div class="q">数额够不够?</div>
+        <div class="a">对 <b>4 项刑事硬指标</b>;达不到的,再对 <b>湖南行政线</b> 分档处罚。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 刑事硬指标 -->
+  <section>
+    <div class="sec-title">三、聚众赌博 · 4 项刑事硬指标 <small>组织 3 人以上,达到任一项即构成赌博罪</small></div>
+    <div class="crimbox">
+      <div class="crim-item"><div class="big">5000</div><div class="lbl"><span class="prefix">抽头渔利累计</span> ≥ 5000 元</div></div>
+      <div class="crim-item"><div class="big">5万</div><div class="lbl"><span class="prefix">赌资累计</span> ≥ 5 万元</div></div>
+      <div class="crim-item"><div class="big">20人</div><div class="lbl"><span class="prefix">参赌人数累计</span> ≥ 20 人</div></div>
+      <div class="crim-item"><div class="big">10人</div><div class="lbl"><span class="prefix">组织出境</span> 公民 ≥ 10 人并收回扣/介绍费</div></div>
+    </div>
+  </section>
+
+  <!-- 湖南行政线 -->
+  <section>
+    <div class="sec-title">四、湖南行政线 <small>湘公发〔2022〕6号 · 单注金额 / 全场输赢额口径</small></div>
+    <div class="hunan">
+      <div class="hrow">
+        <div class="lvl">一般情节</div>
+        <div class="std">单注 ≥30 元,或全场输赢 ≥3000 元;六合彩/赌球/斗牛等不论额度;赌博机 1–4 台。</div>
+        <div class="pen">5 日以下拘留 或 500 元以下罚款</div>
+      </div>
+      <div class="hrow">
+        <div class="lvl">情节严重</div>
+        <div class="std">单注 50–200 元,或全场输赢 5000–2万;公共场所赌;多次参赌;国家工作人员;赌博机 5–7 台。</div>
+        <div class="pen">10–12 日拘留 + 500–2000 元罚款</div>
+      </div>
+      <div class="hrow">
+        <div class="lvl">情节特别严重</div>
+        <div class="std">单注 ≥200 元,或全场输赢 ≥2万;拉/教唆未成年人;六合彩等坐庄;因赌博引发严重后果。</div>
+        <div class="pen">12–15 日拘留 + 2000–3000 元罚款</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 两罪区分 -->
+  <section>
+    <div class="sec-title">五、赌博罪 vs 开设赌场罪 <small>讯问关键:场所的组织化程度</small></div>
+    <div class="vs">
+      <div class="vsbox c1">
+        <h3>→ 赌博罪</h3>
+        <ul>
+          <li>临时性、单次或多次聚赌抽水</li>
+          <li>参赌多为熟人,场所不为外人知悉</li>
+          <li>不能独立吸引不特定人参赌</li>
+          <li>组织者本人通常也参赌</li>
+        </ul>
+      </div>
+      <div class="vsbox c2">
+        <h3>→ 开设赌场罪</h3>
+        <ul>
+          <li>场所固定、公开、持续经营</li>
+          <li>有雇人(发牌/记账/望风/拉客)</li>
+          <li>能独立吸引不特定人员参赌</li>
+          <li>网络建站/代理投注、设赌博机</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 从重情节 -->
+  <section>
+    <div class="sec-title">六、从重情节 <small>影响定性与量刑</small></div>
+    <div class="agg">
+      <span class="chip">国家工作人员参赌</span>
+      <span class="chip">组织国家工作人员出境赌博</span>
+      <span class="chip">组织未成年人参与/吸引未成年人</span>
+      <span class="chip">前科、曾因赌博被处罚</span>
+      <span class="chip">公共场所 / 公共交通工具赌博</span>
+      <span class="chip">网络投注、私彩"六合彩"</span>
+    </div>
+  </section>
+
+  <footer>
+    <div class="tips">
+      <b>办案提示:</b>① 新《治安管理处罚法》2026-01-01 已施行,条款由第70条改为<b>第82条</b>,罚款上调(一般 1000 元 / 严重 1000–5000 元);② 赌资 = 用作赌注款物 + 换筹码款物 + 赢取款物;网络赌博按投注/赢取点数 × 每点金额认定;③ 明知他人赌博犯罪仍提供资金、网络、结算等帮助,按<b>共犯</b>追责;④ 湖南裁量基准(2022)先于新法,罚款额度衔接以<b>最新执法口径</b>为准。
+    </div>
+    <div class="meta">
+      <span>公安执法参考 · 具体案件以现行有效法律法规及湖南省最新规定为准</span>
+      <span>2026-08 · 绥宁县</span>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>

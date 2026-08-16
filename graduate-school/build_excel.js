@@ -1,4 +1,5 @@
-const XLSX = require('C:\\Users\\赤狗开耀\\AppData\\Local\\Temp\\xlsx-temp\\node_modules\\xlsx');
+const XLSX = require('xlsx');
+const path = require('path');
 
 // === Theme ===
 const CLR = {
@@ -292,6 +293,6 @@ ws4['!merges'] = merges;
 
 XLSX.utils.book_append_sheet(wb, ws4, '邵阳民警报考总览v3');
 
-const outPath = 'D:\\赤狗开耀\\Documents\\first.cc\\非全日制研究生院校难度排行.xlsx';
+const outPath = path.join(__dirname, '非全日制研究生院校难度排行.xlsx');
 XLSX.writeFile(wb, outPath);
 console.log('✅ Done: ' + outPath + '\nSheets: ' + wb.SheetNames.join(', '));

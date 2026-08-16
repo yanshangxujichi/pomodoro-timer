@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1400">
+<title>川北五日游</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700;900&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;600&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #2a2a2a;
+    display: flex;
+    justify-content: center;
+    padding: 40px;
+    font-family: 'Noto Sans SC', -apple-system, sans-serif;
+  }
+
+  .poster {
+    width: 1400px;
+    min-height: 2100px;
+    background: linear-gradient(180deg, #EAF2F8 0%, #FCFCFC 20%, #F7F2EA 70%, #EAD9C0 100%);
+    position: relative;
+    overflow: hidden;
+    padding: 80px 100px 60px;
+  }
+
+  /* Topographic texture */
+  .topo {
+    position: absolute;
+    inset: 0;
+    opacity: 0.03;
+    pointer-events: none;
+    background:
+      repeating-linear-gradient(0deg, transparent, transparent 9px, #3A6D8C 9px, #3A6D8C 10px);
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1400' height='2100'%3E%3Cpath d='M0,300 Q350,280 700,320 T1400,310' stroke='white' stroke-width='5' fill='none'/%3E%3C/svg%3E");
+    -webkit-mask-image: repeating-linear-gradient(to right, transparent, transparent 140px, #000 140px, #000 141px);
+  }
+
+  /* Header */
+  .header {
+    text-align: center;
+    margin-bottom: 50px;
+    position: relative;
+    z-index: 1;
+  }
+  .header .tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: #5A6B72;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+  }
+  .header h1 {
+    font-size: 58px;
+    font-weight: 900;
+    color: #1B3A52;
+    letter-spacing: 8px;
+    margin: 8px 0 4px;
+  }
+  .header h2 {
+    font-size: 22px;
+    font-weight: 400;
+    color: #2E7565;
+    letter-spacing: 8px;
+    margin-bottom: 8px;
+  }
+  .header .date {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    color: #5A6B72;
+  }
+  .header .divider {
+    width: 280px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #C43D2E66, #C43D2E66, transparent);
+    margin: 18px auto 0;
+    position: relative;
+  }
+  .header .divider::after {
+    content: '';
+    position: absolute;
+    top: -4px;
+    left: 50%;
+    transform: translateX(-50%) rotate(45deg);
+    width: 8px;
+    height: 8px;
+    background: #C43D2E88;
+  }
+
+  /* Day Band */
+  .day {
+    position: relative;
+    padding: 34px 36px 30px;
+    margin-bottom: 18px;
+    border-radius: 8px;
+    z-index: 1;
+  }
+  .day::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 8px;
+    pointer-events: none;
+  }
+  .day:nth-child(1)::after { background: linear-gradient(135deg, #2E756510, #2E756518, #2E756508); }
+  .day:nth-child(2)::after { background: linear-gradient(135deg, #3A6D8C10, #3A6D8C18, #3A6D8C08); }
+  .day:nth-child(3)::after { background: linear-gradient(135deg, #1B3A5210, #1B3A5218, #1B3A5208); }
+  .day:nth-child(4)::after { background: linear-gradient(135deg, #C43D2E10, #C43D2E18, #C43D2E08); }
+  .day:nth-child(5)::after { background: linear-gradient(135deg, #8FA89D10, #8FA89D18, #8FA89D08); }
+
+  .day .watermark {
+    position: absolute;
+    right: 30px;
+    bottom: 10px;
+    font-size: 150px;
+    font-weight: 900;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .day:nth-child(1) .watermark { color: #2E756512; }
+  .day:nth-child(2) .watermark { color: #3A6D8C12; }
+  .day:nth-child(3) .watermark { color: #1B3A5212; }
+  .day:nth-child(4) .watermark { color: #C43D2E12; }
+  .day:nth-child(5) .watermark { color: #8FA89D12; }
+
+  .day-c1 { --accent: #2E7565; }
+  .day-c2 { --accent: #3A6D8C; }
+  .day-c3 { --accent: #1B3A52; }
+  .day-c4 { --accent: #C43D2E; }
+  .day-c5 { --accent: #8FA89D; }
+
+  .day-top {
+    display: flex;
+    align-items: baseline;
+    gap: 24px;
+    margin-bottom: 12px;
+    position: relative;
+    z-index: 1;
+  }
+  .day-num {
+    font-size: 38px;
+    font-weight: 900;
+    color: var(--accent);
+  }
+  .day-date {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: #5A6B72;
+    letter-spacing: 2px;
+  }
+  .day-route {
+    font-size: 20px;
+    font-weight: 700;
+    color: #1C1C1C;
+    letter-spacing: 2px;
+    margin-bottom: 4px;
+    position: relative;
+    z-index: 1;
+  }
+  .day-route-underline {
+    width: fit-content;
+    border-bottom: 1.5px solid var(--accent);
+    opacity: 0.3;
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .day-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 40px;
+    position: relative;
+    z-index: 1;
+  }
+  .day-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .day-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 15%, transparent);
+    padding: 3px 10px;
+    border-radius: 4px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .day-value {
+    font-size: 14px;
+    color: #1C1C1C;
+    line-height: 1.6;
+    padding-top: 1px;
+  }
+
+  /* Connector between days */
+  .connector {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 4px 60px;
+    position: relative;
+    z-index: 1;
+  }
+  .connector .arrow {
+    color: #5A6B7240;
+    font-size: 16px;
+    letter-spacing: 4px;
+  }
+
+  /* Altitude sidebar */
+  .altitudes {
+    position: absolute;
+    right: 64px;
+    top: 430px;
+    bottom: 240px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    pointer-events: none;
+    z-index: 2;
+  }
+  .alt-item {
+    text-align: right;
+  }
+  .alt-item .meters {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    color: #5A6B7250;
+  }
+  .alt-item .label {
+    font-size: 9px;
+    color: #5A6B7240;
+    margin-top: 1px;
+  }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    margin-top: 40px;
+    position: relative;
+    z-index: 1;
+  }
+  .footer .cost-box {
+    display: inline-block;
+    background: #1B3A52;
+    border-radius: 6px;
+    padding: 24px 80px;
+    color: #FCFCFC;
+  }
+  .footer .cost-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 3px;
+    opacity: 0.7;
+  }
+  .footer .cost-amount {
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    margin: 4px 0;
+  }
+  .footer .note {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: #5A6B7280;
+    margin-top: 12px;
+    letter-spacing: 1px;
+  }
+</style>
+</head>
+<body>
+<div class="poster">
+  <div class="topo"></div>
+
+  <div class="header">
+    <div class="tag">SICHUAN  ·  ALPINE  ITINERARY</div>
+    <h1>川 北 五 日 游</h1>
+    <h2>成 都  ·  九 寨 沟  ·  黄 龙</h2>
+    <div class="date">2026.06.30  —  2026.07.04</div>
+    <div class="divider"></div>
+  </div>
+
+  <!-- Day 1 -->
+  <div class="day day-c1">
+    <div class="watermark">01</div>
+    <div class="day-top">
+      <span class="day-num">Day 01</span>
+      <span class="day-date">6/30 TUESDAY</span>
+    </div>
+    <div class="day-route">成都  →  都江堰  →  熊猫谷</div>
+    <div class="day-route-underline">&nbsp;&nbsp;&nbsp;</div>
+    <div class="day-grid">
+      <div class="day-item"><span class="day-label">交通</span><span class="day-value">天府T2 大巴1.5h → 都江堰 · 离堆公园 → 犀浦 高铁25min</span></div>
+      <div class="day-item"><span class="day-label">门票</span><span class="day-value">都江堰 ¥80  ·  熊猫谷 ¥55</span></div>
+      <div class="day-item"><span class="day-label">美食</span><span class="day-value">老号尤兔头（4.4⭐）  ·  钟鸭子（非遗甜皮鸭）</span></div>
+      <div class="day-item"><span class="day-label">住宿</span><span class="day-value">明宇丽呈酒店（成都 · 春熙路太古里）</span></div>
+    </div>
+  </div>
+
+  <div class="connector"><span class="arrow">│</span></div>
+
+  <!-- Day 2 -->
+  <div class="day day-c2">
+    <div class="watermark">02</div>
+    <div class="day-top">
+      <span class="day-num">Day 02</span>
+      <span class="day-date">7/1 WEDNESDAY</span>
+    </div>
+    <div class="day-route">三星堆  →  川青高铁  →  九寨沟口</div>
+    <div class="day-route-underline">&nbsp;&nbsp;&nbsp;</div>
+    <div class="day-grid">
+      <div class="day-item"><span class="day-label">交通</span><span class="day-value">成都东 → 三星堆站 C9470 · C9474 三星堆 → 黄龙九寨 1h29m</span></div>
+      <div class="day-item"><span class="day-label">门票</span><span class="day-value">三星堆博物馆 ¥72（需提前5天公众号预约）</span></div>
+      <div class="day-item"><span class="day-label">美食</span><span class="day-value">龙抄手  ·  代木儿连山回锅肉（4.5⭐）  ·  鹰组合藏餐</span></div>
+      <div class="day-item"><span class="day-label">住宿</span><span class="day-value">宜尚plus酒店（九寨沟千古情店 · 漳扎镇）</span></div>
+    </div>
+  </div>
+
+  <div class="connector"><span class="arrow">│</span></div>
+
+  <!-- Day 3 -->
+  <div class="day day-c3">
+    <div class="watermark">03</div>
+    <div class="day-top">
+      <span class="day-num">Day 03</span>
+      <span class="day-date">7/2 WEDNESDAY</span>
+    </div>
+    <div class="day-route">九寨沟  ·  全日 8 小时深度游览</div>
+    <div class="day-route-underline">&nbsp;&nbsp;&nbsp;</div>
+    <div class="day-grid">
+      <div class="day-item"><span class="day-label">交通</span><span class="day-value">全程观光车 ¥90（必买）· 沟口拼车 → 松潘 2h ¥50</span></div>
+      <div class="day-item"><span class="day-label">门票</span><span class="day-value">九寨沟 ¥280 · 五花海 · 长海(3100m) · 五彩池 · 珍珠滩</span></div>
+      <div class="day-item"><span class="day-label">美食</span><span class="day-value">自带干粮进沟  ·  松潘牦牛肉汤锅</span></div>
+      <div class="day-item"><span class="day-label">住宿</span><span class="day-value">松潘万信至格酒店（黄龙九寨高铁站步行5分钟）</span></div>
+    </div>
+  </div>
+
+  <div class="connector"><span class="arrow">│</span></div>
+
+  <!-- Day 4 -->
+  <div class="day day-c4">
+    <div class="watermark">04</div>
+    <div class="day-top">
+      <span class="day-num">Day 04</span>
+      <span class="day-date">7/3 THURSDAY</span>
+    </div>
+    <div class="day-route">黄龙  →  高铁回成都  →  庆功火锅</div>
+    <div class="day-route-underline">&nbsp;&nbsp;&nbsp;</div>
+    <div class="day-grid">
+      <div class="day-item"><span class="day-label">交通</span><span class="day-value">包车 → 黄龙 30min · C9473 黄龙九寨 → 成都东 1h42m ¥141</span></div>
+      <div class="day-item"><span class="day-label">门票</span><span class="day-value">黄龙 ¥270（170+80索道+20观光车）· 五彩池 3576m!</span></div>
+      <div class="day-item"><span class="day-label">美食</span><span class="day-value">黄龙游客中心简餐  ·  吼堂老火锅（Trip.com百大必吃）</span></div>
+      <div class="day-item"><span class="day-label">住宿</span><span class="day-value">明宇丽呈酒店（成都 · 春熙路太古里）</span></div>
+    </div>
+  </div>
+
+  <div class="connector"><span class="arrow">│</span></div>
+
+  <!-- Day 5 -->
+  <div class="day day-c5">
+    <div class="watermark">05</div>
+    <div class="day-top">
+      <span class="day-num">Day 05</span>
+      <span class="day-date">7/4 FRIDAY</span>
+    </div>
+    <div class="day-route">杜甫草堂  →  武侯祠  →  锦里古街</div>
+    <div class="day-route-underline">&nbsp;&nbsp;&nbsp;</div>
+    <div class="day-grid">
+      <div class="day-item"><span class="day-label">交通</span><span class="day-value">成都地铁 · 全天 ¥15 · 各景点间打车 < ¥30</span></div>
+      <div class="day-item"><span class="day-label">门票</span><span class="day-value">杜甫草堂 ¥50 · 武侯祠 ¥50 · 锦里 免费</span></div>
+      <div class="day-item"><span class="day-label">美食</span><span class="day-value">陈麻婆豆腐（中华老字号）  ·  锦里小吃一条街</span></div>
+      <div class="day-item"><span class="day-label">住宿</span><span class="day-value">明宇丽呈酒店（续住 / 退房返程）</span></div>
+    </div>
+  </div>
+
+  <!-- Altitude sidebar -->
+  <div class="altitudes">
+    <div class="alt-item"><div class="meters">500m</div><div class="label">成都平原</div></div>
+    <div class="alt-item"><div class="meters">2000m</div><div class="label">九寨沟口</div></div>
+    <div class="alt-item"><div class="meters">3100m</div><div class="label">长海</div></div>
+    <div class="alt-item"><div class="meters">3576m</div><div class="label">黄龙五彩池</div></div>
+    <div class="alt-item"><div class="meters">500m</div><div class="label">返回成都</div></div>
+  </div>
+
+  <div class="footer">
+    <div class="cost-box">
+      <div class="cost-label">TOTAL  ESTIMATED  COST</div>
+      <div class="cost-amount">¥ 3,500 — 4,000  /  人</div>
+    </div>
+    <div class="note">不含往返机票及个人购物  ·  所有门票需提前线上预约  ·  海拔跨度 2000m – 3576m</div>
+  </div>
+</div>
+</body>
+</html>
