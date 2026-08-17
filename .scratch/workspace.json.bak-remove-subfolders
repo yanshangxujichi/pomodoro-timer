@@ -1,0 +1,105 @@
+{
+  "unit": {
+    "name": "workspace",
+    "version": 2
+  },
+  "global": {
+    "initialized": true,
+    "workspaceIds": [
+      "7a5b5a0e-f438-4932-b855-40f3cfd7bf91",
+      "c35bb60c-918d-4c47-96c0-92e341623761",
+      "92c25980-514b-4fad-8990-d5974dad3efa",
+      "addfeb82-6634-4500-96ba-4a5f25f0d43c",
+      "de8950d1-337e-4a60-a273-c1f6e6de1373",
+      "86f18dbe-f750-41a7-8e3c-b072056ec009",
+      "dfdda098-05e1-4c67-8bc3-1b6f907e3a82",
+      "41269902-9db2-4e0e-9c66-071d0bbf5313",
+      "4a9bbcf7-e586-43a4-a689-504dce42f4f9"
+    ],
+    "archivedSessionIds": [
+      "session-e85e2bf0-0ec4-4f61-b711-78db66289026",
+      "session-bbd61c77-a9c3-41b7-8e33-674a521b2e15",
+      "session-6b1cb854-3ac9-43a1-a091-6543eb95098e",
+      "session-5276e563-a056-4195-8ebe-45d23e7c582c",
+      "session-a0ce4c7e-67d3-4711-8f1b-32f57d778576"
+    ]
+  },
+  "tables": {
+    "workspaces": {
+      "7a5b5a0e-f438-4932-b855-40f3cfd7bf91": {
+        "path": "D:\\AI\\dp harness",
+        "title": "dp harness",
+        "sessionIds": [
+          "session-59620bc1-c623-4ffa-9485-053f806aea29",
+          "session-c849532d-a53e-4e64-b2d0-0eedc6b1aeb1",
+          "session-be192da1-d067-40d3-b693-7b87928001f3",
+          "session-5276e563-a056-4195-8ebe-45d23e7c582c",
+          "session-a0ce4c7e-67d3-4711-8f1b-32f57d778576",
+          "session-e85e2bf0-0ec4-4f61-b711-78db66289026",
+          "session-bbd61c77-a9c3-41b7-8e33-674a521b2e15",
+          "session-6b1cb854-3ac9-43a1-a091-6543eb95098e"
+        ],
+        "createdAt": "2026-08-16T14:51:09.473Z",
+        "updatedAt": "2026-08-17T15:35:20.048Z"
+      },
+      "c35bb60c-918d-4c47-96c0-92e341623761": {
+        "path": "D:\\AI\\dp harness\\car-qa",
+        "title": "car-qa",
+        "sessionIds": [
+          "session-95a218e2-2077-44d9-8b2f-159c37cb6931"
+        ],
+        "createdAt": "2026-08-16T15:21:03.056Z",
+        "updatedAt": "2026-08-17T11:50:54.201Z"
+      },
+      "92c25980-514b-4fad-8990-d5974dad3efa": {
+        "path": "D:\\AI\\dp harness\\chuanbei-trip",
+        "title": "chuanbei-trip",
+        "sessionIds": [],
+        "createdAt": "2026-08-16T15:21:03.056Z",
+        "updatedAt": "2026-08-16T15:21:03.056Z"
+      },
+      "addfeb82-6634-4500-96ba-4a5f25f0d43c": {
+        "path": "D:\\AI\\dp harness\\docs",
+        "title": "docs",
+        "sessionIds": [],
+        "createdAt": "2026-08-16T15:21:03.057Z",
+        "updatedAt": "2026-08-16T15:21:03.057Z"
+      },
+      "de8950d1-337e-4a60-a273-c1f6e6de1373": {
+        "path": "D:\\AI\\dp harness\\graduate-school",
+        "title": "graduate-school",
+        "sessionIds": [],
+        "createdAt": "2026-08-16T15:21:03.057Z",
+        "updatedAt": "2026-08-16T15:21:03.057Z"
+      },
+      "86f18dbe-f750-41a7-8e3c-b072056ec009": {
+        "path": "D:\\AI\\dp harness\\law-qa",
+        "title": "law-qa",
+        "sessionIds": [],
+        "createdAt": "2026-08-16T15:21:03.057Z",
+        "updatedAt": "2026-08-16T15:21:03.057Z"
+      },
+      "dfdda098-05e1-4c67-8bc3-1b6f907e3a82": {
+        "path": "D:\\AI\\dp harness\\police-docs",
+        "title": "police-docs",
+        "sessionIds": [],
+        "createdAt": "2026-08-16T15:21:03.058Z",
+        "updatedAt": "2026-08-16T15:21:03.058Z"
+      },
+      "41269902-9db2-4e0e-9c66-071d0bbf5313": {
+        "path": "D:\\AI\\dp harness\\pomodoro",
+        "title": "pomodoro",
+        "sessionIds": [],
+        "createdAt": "2026-08-16T15:21:03.058Z",
+        "updatedAt": "2026-08-16T15:21:03.058Z"
+      },
+      "4a9bbcf7-e586-43a4-a689-504dce42f4f9": {
+        "path": "D:\\AI\\dp harness\\xuanba-prep",
+        "title": "xuanba-prep",
+        "sessionIds": [],
+        "createdAt": "2026-08-16T15:21:03.058Z",
+        "updatedAt": "2026-08-16T15:21:03.058Z"
+      }
+    }
+  }
+}
