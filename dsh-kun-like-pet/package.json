@@ -17,12 +17,30 @@
     "type": "git",
     "url": "git+https://github.com/liyupi/dsh-kun-like-pet.git"
   },
+  "type": "module",
+  "main": "./src/host-plugin.js",
+  "exports": {
+    ".": "./src/host-plugin.js",
+    "./client": "./dist/client.js",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true
+    }
+  },
   "files": [
     "src",
+    "dist",
     "assets",
     "docs",
     "demo",
     "scripts",
+    "cordis.patch.yml",
     "kunpet.package.json"
   ],
   "scripts": {

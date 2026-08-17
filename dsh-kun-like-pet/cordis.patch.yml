@@ -1,0 +1,5 @@
+# dsh bundle layer: mount the Kun Like pet on the HOST plane so it runs for
+# every workspace/session/tab, not just the session that activated it.
+- insert:
+    - id: kun-pet-global
+      name: dsh-kun-like-pet

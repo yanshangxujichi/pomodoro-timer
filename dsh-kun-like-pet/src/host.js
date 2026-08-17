@@ -17,8 +17,8 @@ const CONFIG = {
   spritePath: 'D:\\AI\\dp harness\\dsh-kun-like-pet\\assets\\spritesheet.webp',
   // 任务完成提示音路径（mp3）
   voicePath: 'D:\\AI\\dp harness\\dsh-kun-like-pet\\assets\\voice.mp3',
-  // 宿主进程系统级播放命令（Windows 用 PowerShell SoundPlayer；macOS 用 afplay；Linux 用 ffplay）
-  playCommand: (path) => "powershell -NoProfile -Command (New-Object Media.SoundPlayer '" + path.replace(/'/g, "''") + "').PlaySync()",
+  // 宿主进程系统级播放命令（Windows 用 ffplay 播放 MP3；macOS 用 afplay；Linux 用 ffplay）
+  playCommand: (path) => "ffplay -nodisp -autoexit -loglevel quiet -- \"" + path.replace(/"/g, '\\"') + "\"",
   // 状态轮询间隔（毫秒）
   pollMs: 500,
   // 庆祝动画持续时长（毫秒）
@@ -72,6 +72,25 @@ return {
           },
         }))
       }
+      // 全局版 client 用 HTTP 轮询取状态（动态版走 pet-state RPC，两条路并存）
+      routeDisposers.push(webServer.register({
+        kind: 'exact',
+        path: '/kun-pet/state',
+        handler: (req, res) => {
+          const host = webServer.host === '0.0.0.0' ? '127.0.0.1' : webServer.host
+          const base = 'http://' + host + ':' + webServer.port
+          res.writeHead(200, {
+            'Content-Type': 'application/json; charset=utf-8',
+            'Cache-Control': 'no-store',
+          })
+          res.end(JSON.stringify({
+            mode,
+            seq,
+            spriteUrl: spriteBytes !== null ? base + '/kun-pet/spritesheet.webp' : null,
+            voiceUrl: voiceBytes !== null ? base + '/kun-pet/voice.mp3' : null,
+          }))
+        },
+      }))
     }
 
     const loadAssets = async () => {
@@ -345,52 +364,56 @@ return {
       return next()
     })
 
-    // ---------- client RPC ----------
-    harness.handle('pet-state', async () => {
-      await assetsReady
-      const host = webServer.host === '0.0.0.0' ? '127.0.0.1' : webServer.host
-      const base = 'http://' + host + ':' + webServer.port
-      return {
-        mode,
-        seq,
-        spriteUrl: spriteBytes !== null ? base + '/kun-pet/spritesheet.webp' : null,
-        voiceUrl: voiceBytes !== null ? base + '/kun-pet/voice.mp3' : null,
-      }
-    })
-
-    // ---------- debug tool ----------
-    harness.registerTool(ctx, harness.defineTool({
-      name: 'kun_pet_debug',
-      description: 'Read the Kun Like desktop-pet state machine internals and polling counters. Use only to diagnose pet behavior.',
-      parameters: {},
-      output: {
-        schema: { type: 'json' },
-        render: (_args, value) => [{ type: 'text', text: JSON.stringify(value, null, 2) }],
-      },
-      execute() {
-        return Promise.resolve({
+    // ---------- client RPC + debug tool ----------
+    // `harness` 是 DSH 动态插件沙箱（cordis_define 的 VM 沙箱）注入的全局。
+    // 组合级 bundle 流程里 apply 拿到的是真实 ctx，没有 harness 全局，这里做守卫：
+    // 没有就跳过 pet-state RPC 和调试工具（全局版 client 走 /kun-pet/state HTTP 路由兜底）。
+    if (typeof harness !== 'undefined') {
+      harness.handle('pet-state', async () => {
+        await assetsReady
+        const host = webServer.host === '0.0.0.0' ? '127.0.0.1' : webServer.host
+        const base = 'http://' + host + ':' + webServer.port
+        return {
           mode,
           seq,
-          celebrating,
-          celebrateCount,
-          workMarks,
-          errorMarks,
-          transitionsSeen,
-          flagEntries,
-          waitingCount,
-          toolsInFlight,
-          recentTool,
-          pollCount,
-          agentCount: lastAgentStatuses.length,
-          lastAgentStatuses,
-          lastPlayError,
-          raw: {
-            execute: rawExecute,
-            approval: rawApproval,
-            requestError: rawRequestError,
-          },
-        })
-      },
-    }))
+          spriteUrl: spriteBytes !== null ? base + '/kun-pet/spritesheet.webp' : null,
+          voiceUrl: voiceBytes !== null ? base + '/kun-pet/voice.mp3' : null,
+        }
+      })
+
+      harness.registerTool(ctx, harness.defineTool({
+        name: 'kun_pet_debug',
+        description: 'Read the Kun Like desktop-pet state machine internals and polling counters. Use only to diagnose pet behavior.',
+        parameters: {},
+        output: {
+          schema: { type: 'json' },
+          render: (_args, value) => [{ type: 'text', text: JSON.stringify(value, null, 2) }],
+        },
+        execute() {
+          return Promise.resolve({
+            mode,
+            seq,
+            celebrating,
+            celebrateCount,
+            workMarks,
+            errorMarks,
+            transitionsSeen,
+            flagEntries,
+            waitingCount,
+            toolsInFlight,
+            recentTool,
+            pollCount,
+            agentCount: lastAgentStatuses.length,
+            lastAgentStatuses,
+            lastPlayError,
+            raw: {
+              execute: rawExecute,
+              approval: rawApproval,
+              requestError: rawRequestError,
+            },
+          })
+        },
+      }))
+    }
   },
 }
